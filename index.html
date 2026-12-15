@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمونک واژگان درس هشتم: دفاع از میهن (پنجم ابتدایی)</title>
+    <!-- بارگذاری فونت وزیرمتن از گوگل فونت با فونت جایگزین تاهوما -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- بارگذاری تیلویند برای طراحی واکنش‌گرا -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* تنظیمات پایه و فونت فارسی */
+        * {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #17153b;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* پس‌زمینه هنری چندلایه الهام‌گرفته از تنگه پارس، کوه‌های زاگرس و غروب آفتاب */
+        .hero-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, #17153b 0%, #2e236c 26%, #7a3e65 52%, #c86b51 76%, #f3a953 100%);
+            transition: background 1s ease;
+            overflow: hidden;
+        }
+
+        /* حالت دوم پس‌زمینه: شب ستاره‌باران زاگرس */
+        body.theme-night .hero-bg {
+            background: linear-gradient(180deg, #040714 0%, #0b132b 35%, #1c2541 68%, #2b3a67 100%);
+        }
+
+        /* ستارگان آسمان */
+        .stars-layer {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 10% 12%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(2px 2px at 24% 7%, rgba(254,240,138,0.85), transparent),
+                radial-gradient(1.5px 1.5px at 38% 16%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 54% 9%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1.5px 1.5px at 69% 14%, rgba(253,224,71,0.9), transparent),
+                radial-gradient(2px 2px at 83% 8%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(1.5px 1.5px at 92% 18%, rgba(255,255,255,0.75), transparent),
+                radial-gradient(1.5px 1.5px at 16% 26%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(2px 2px at 76% 25%, rgba(254,240,138,0.8), transparent),
+                radial-gradient(1.5px 1.5px at 46% 24%, rgba(255,255,255,0.65), transparent);
+            opacity: 0.35;
+            transition: opacity 0.8s ease;
+        }
+
+        body.theme-night .stars-layer {
+            opacity: 1;
+        }
+
+        /* خورشید در غروب / ماه در شب */
+        .celestial-orb {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 310px;
+            height: 310px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 251, 214, 0.96) 0%, rgba(253, 186, 116, 0.55) 42%, rgba(234, 88, 12, 0) 74%);
+            box-shadow: 0 0 90px rgba(251, 191, 36, 0.45);
+            animation: pulseOrb 7s ease-in-out infinite alternate;
+            transition: all 1s ease;
+        }
+
+        body.theme-night .celestial-orb {
+            top: 11%;
+            width: 145px;
+            height: 145px;
+            background: radial-gradient(circle, rgba(248, 250, 252, 0.98) 0%, rgba(186, 230, 253, 0.45) 55%, rgba(56, 189, 248, 0) 78%);
+            box-shadow: 0 0 75px rgba(186, 230, 253, 0.45);
+        }
+
+        @keyframes pulseOrb {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.07); opacity: 1; }
+        }
+
+        /* ابرهای نرم متحرک */
+        .cloud-drift {
+            animation: driftClouds 45s linear infinite alternate;
+        }
+
+        @keyframes driftClouds {
+            0% { transform: translateX(-25px); }
+            100% { transform: translateX(25px); }
+        }
+
+        /* شعله مشعل‌های دروازه پارس */
+        .torch-flame {
+            transform-origin: center bottom;
+            animation: flickerFlame 0.9s ease-in-out infinite alternate;
+        }
+
+        @keyframes flickerFlame {
+            0% { transform: scaleY(0.92) scaleX(1.04) rotate(-2deg); opacity: 0.88; }
+            50% { transform: scaleY(1.08) scaleX(0.95) rotate(2deg); opacity: 1; }
+            100% { transform: scaleY(0.96) scaleX(1.02) rotate(-1deg); opacity: 0.92; }
+        }
+
+        /* پرچم ایران در اهتزاز */
+        .flag-wave {
+            transform-origin: left center;
+            animation: waveFlag 2.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes waveFlag {
+            0% { transform: skewY(-2deg) scaleX(0.98); }
+            100% { transform: skewY(2.5deg) scaleX(1.02); }
+        }
+
+        /* ذرات طلایی نور شناور در فضا */
+        .ember-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fef08a 0%, #f59e0b 70%, transparent 100%);
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+            25% { opacity: 0.85; }
+            75% { opacity: 0.65; }
+            100% { transform: translateY(-220px) translateX(28px) scale(1.2); opacity: 0; }
+        }
+
+        /* حاشیه سنتی ایرانی در بالای صفحه مشابه کتاب درسی */
+        .persian-border {
+            height: 10px;
+            width: 100%;
+            background-image: repeating-linear-gradient(
+                90deg,
+                #d97706 0px, #d97706 12px,
+                #0d9488 12px, #0d9488 24px,
+                #fef3c7 24px, #fef3c7 30px
+            );
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        /* افکت کادر شیشه‌ای (Glassmorphism) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 45px rgba(8, 15, 30, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .glass-question-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 28px rgba(8, 15, 30, 0.16);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .glass-question-card:hover {
+            background: rgba(255, 255, 255, 0.88);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(8, 15, 30, 0.22);
+        }
+
+        /* استایل دکمه‌های گزینه‌ها */
+        .option-btn {
+            background: rgba(255, 255, 255, 0.88);
+            border: 2px solid rgba(203, 213, 225, 0.85);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(224, 242, 254, 0.95);
+            border-color: #0284c7;
+            transform: translateX(-3px);
+        }
+
+        /* حالت انتخاب خنثی (آبی/فیروزه‌ای) در طول آزمون */
+        .option-btn.selected {
+            background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+            color: #ffffff;
+            border-color: #0369a1;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+        }
+
+        .option-btn.selected .option-badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* استایل گزینه انتخابی پس از پایان امتحان: درست (سبز) */
+        .option-btn.result-correct {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%) !important;
+            color: #ffffff !important;
+            border-color: #166534 !important;
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.4) !important;
+        }
+
+        .option-btn.result-correct .option-badge {
+            background: rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        /* استایل گزینه انتخابی پس از پایان امتحان: غلط (قرمز) */
+        .option-btn.result-wrong {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+            color: #ffffff !important;
+            border-color: #991b1b !important;
+            box-shadow: 0 6px 18px rgba(220, 38, 38, 0.4) !important;
+        }
+
+        .option-btn.result-wrong .option-badge {
+            background: rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.6) !important;
+        }
+
+        /* غیرفعال شدن دکمه‌ها پس از پایان آزمون */
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.82;
+        }
+
+        .option-btn.result-correct:disabled,
+        .option-btn.result-wrong:disabled {
+            opacity: 1;
+        }
+
+        /* انیمیشن ورود نرم */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.45s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-300 selection:text-slate-900">
+
+    <!-- پس‌زمینه هنری چندلایه درس هشتم: تنگه و دروازه پارس، کوه‌های زاگرس، ستون‌های هخامنشی و پرچم ایران -->
+    <div class="hero-bg" aria-hidden="true">
+        <div class="stars-layer"></div>
+        <div class="celestial-orb"></div>
+
+        <!-- ذرات طلایی نور در فضا -->
+        <div id="embers-container" class="absolute inset-0 pointer-events-none"></div>
+
+        <!-- صحنه برداری کوه‌های زاگرس و دروازه پارس -->
+        <svg class="absolute bottom-0 w-full h-[85vh] object-cover" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMax slice">
+            <defs>
+                <linearGradient id="farMountainGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4c355b" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#261c3a" stop-opacity="0.9" />
+                </linearGradient>
+                <linearGradient id="midCliffGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3b2645" stop-opacity="0.9" />
+                    <stop offset="100%" stop-color="#191326" stop-opacity="0.98" />
+                </linearGradient>
+                <linearGradient id="pillarGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#d97706" stop-opacity="0.65" />
+                    <stop offset="50%" stop-color="#fde68a" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#78350f" stop-opacity="0.85" />
+                </linearGradient>
+                <radialGradient id="torchGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85" />
+                    <stop offset="50%" stop-color="#f97316" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+                </radialGradient>
+            </defs>
+
+            <!-- ابرهای لطیف در افق -->
+            <g class="cloud-drift" opacity="0.35" fill="#fde68a">
+                <path d="M180,150 Q230,130 290,148 Q340,135 385,155 Q310,168 230,164 Z" />
+                <path d="M980,130 Q1050,108 1120,128 Q1180,115 1240,136 Q1150,150 1040,145 Z" />
+            </g>
+
+            <!-- قله‌های دوردست زاگرس -->
+            <path fill="url(#farMountainGrad)" d="M0,410 L140,260 L290,360 L470,210 L620,330 L720,275 L830,340 L990,195 L1170,345 L1320,240 L1440,330 L1440,680 L0,680 Z" />
+
+            <!-- دیواره صخره‌ای تنگه پارس (دروازه پارس) در چپ و راست -->
+            <path fill="url(#midCliffGrad)" d="M0,250 L160,210 L340,285 L520,340 L635,470 L660,680 L0,680 Z" />
+            <path fill="url(#midCliffGrad)" d="M1440,235 L1270,195 L1090,275 L915,335 L805,470 L780,680 L1440,680 Z" />
+
+            <!-- ستون‌های هخامنشی دروازه پارس و پرچم سه‌رنگ ایران -->
+            <g transform="translate(950, 175)">
+                <rect x="0" y="118" width="210" height="22" rx="3" fill="#1e162b" />
+                <rect x="10" y="108" width="190" height="10" rx="2" fill="#2d203e" />
+                <g fill="url(#pillarGrad)">
+                    <rect x="24" y="22" width="14" height="86" rx="2" />
+                    <rect x="20" y="16" width="22" height="7" rx="2" />
+                    <rect x="68" y="22" width="14" height="86" rx="2" />
+                    <rect x="64" y="16" width="22" height="7" rx="2" />
+                    <rect x="128" y="22" width="14" height="86" rx="2" />
+                    <rect x="124" y="16" width="22" height="7" rx="2" />
+                    <rect x="172" y="22" width="14" height="86" rx="2" />
+                    <rect x="168" y="16" width="22" height="7" rx="2" />
+                </g>
+                <rect x="14" y="6" width="182" height="10" rx="3" fill="#291d38" />
+                <!-- پرچم سه‌رنگ ایران برافراشته بر فراز دژ -->
+                <line x1="105" y1="-55" x2="105" y2="108" stroke="#fef3c7" stroke-width="3" />
+                <circle cx="105" cy="-57" r="4" fill="#fbbf24" />
+                <g class="flag-wave" transform="translate(106, -52)">
+                    <path d="M0,0 Q22,-7 45,0 Q65,6 85,0 L85,11 Q65,17 45,11 Q22,4 0,11 Z" fill="#16a34a" />
+                    <path d="M0,11 Q22,4 45,11 Q65,17 85,11 L85,22 Q65,28 45,22 Q22,15 0,22 Z" fill="#ffffff" />
+                    <path d="M0,22 Q22,15 45,22 Q65,28 85,22 L85,33 Q65,39 45,33 Q22,26 0,33 Z" fill="#dc2626" />
+                </g>
+            </g>
+
+            <!-- مشعل‌های نگهبانی روشن در دو سوی تنگه پارس -->
+            <g transform="translate(530, 345)">
+                <circle cx="8" cy="-12" r="36" fill="url(#torchGlow)" />
+                <rect x="5" y="0" width="6" height="28" rx="2" fill="#451a03" />
+                <path d="M2,0 L14,0 L11,7 L5,7 Z" fill="#b45309" />
+                <path class="torch-flame" d="M8,-22 C15,-12 16,-4 8,0 C0,-4 1,-12 8,-22 Z" fill="#f97316" />
+                <path class="torch-flame" d="M8,-16 C12,-10 12,-4 8,-1 C4,-4 4,-10 8,-16 Z" fill="#fef08a" />
+            </g>
+            <g transform="translate(902, 340)">
+                <circle cx="8" cy="-12" r="36" fill="url(#torchGlow)" />
+                <rect x="5" y="0" width="6" height="28" rx="2" fill="#451a03" />
+                <path d="M2,0 L14,0 L11,7 L5,7 Z" fill="#b45309" />
+                <path class="torch-flame" d="M8,-22 C15,-12 16,-4 8,0 C0,-4 1,-12 8,-22 Z" fill="#f97316" />
+                <path class="torch-flame" d="M8,-16 C12,-10 12,-4 8,-1 C4,-4 4,-10 8,-16 Z" fill="#fef08a" />
+            </g>
+
+            <!-- صخره‌های تیره پیش‌زمینه -->
+            <path fill="#110d1c" d="M0,515 Q260,465 560,545 L680,680 L0,680 Z" />
+            <path fill="#110d1c" d="M1440,505 Q1180,455 880,545 L760,680 L1440,680 Z" />
+            <path fill="#0b0914" d="M0,610 Q720,570 1440,610 L1440,680 L0,680 Z" />
+        </svg>
+    </div>
+
+    <!-- نوار حاشیه سنتی بالای صفحه -->
+    <div class="persian-border sticky top-0 z-30"></div>
+
+    <!-- کانتینر اصلی آزمون -->
+    <main class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+
+        <!-- هدر شیشه‌ای درس هشتم -->
+        <header class="glass-panel rounded-3xl p-5 sm:p-7 mb-6 text-center relative overflow-hidden animate-fade-in">
+            <!-- نوار بالایی شامل نشانگر درس و دکمه تغییر حالت پس‌زمینه -->
+            <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-4">
+                <div class="inline-flex items-center gap-2 bg-amber-100/95 text-amber-950 border border-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm">
+                    <span>📚 فارسی پایه پنجم ابتدایی</span>
+                    <span>•</span>
+                    <span>درس هشتم</span>
+                </div>
+
+                <!-- دکمه تغییر حالت به شب ستاره‌باران -->
+                <button type="button" id="theme-toggle-btn" onclick="toggleBackgroundTheme()" class="inline-flex items-center gap-1.5 bg-slate-800/85 hover:bg-slate-900 text-amber-200 border border-amber-400/50 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-label">حالت شب ستاره‌باران</span>
+                </button>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mb-2">
+                آزمونک واژگان «دفاع از میهن»
+            </h1>
+            <p class="text-slate-700 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                دانش‌آموز عزیز! هم‌معنی (مترادف) درست هر واژه را انتخاب کن و در پایان دکمه‌ی <strong class="text-sky-700">«پایان امتحان»</strong> را بزن تا نمره و وضعیت پاسخ‌هایت را ببینی.
+            </p>
+
+            <!-- نوار پیشرفت پاسخ‌گویی -->
+            <div class="mt-5 pt-4 border-t border-slate-300/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-sm font-bold text-slate-700">
+                    <span class="w-3 h-3 rounded-full bg-sky-600 inline-block animate-pulse"></span>
+                    <span id="progress-text">پاسخ داده شده: ۰ از ۱۰ سوال</span>
+                </div>
+                <div class="w-full sm:w-64 h-3 bg-slate-200/90 rounded-full overflow-hidden p-0.5 border border-white">
+                    <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-500 to-teal-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- کادر هشدار دوستانه برای سوالات بی‌پاسخ (بدون استفاده از alert) -->
+        <div id="custom-alert" class="hidden glass-panel border-r-4 border-r-amber-500 rounded-2xl p-4 sm:p-5 mb-6 animate-fade-in">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl shrink-0">⚠️</span>
+                    <p id="custom-alert-text" class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed"></p>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                    <button type="button" onclick="closeAlert()" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold rounded-xl transition cursor-pointer">
+                        برگشت به سوالات
+                    </button>
+                    <button type="button" onclick="submitQuizResults()" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition cursor-pointer">
+                        ثبت نهایی با همین پاسخ‌ها
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش نمایش کارنامه شیشه‌ای در بالای صفحه پس از اتمام آزمون -->
+        <section id="result-section" class="hidden mb-6 animate-fade-in">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden border-2 border-amber-300/90">
+                <div id="result-emoji" class="text-6xl mb-3">🏆</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">کارنامه آزمونک دفاع از میهن</h2>
+
+                <!-- بنر خیلی بزرگ و واضح نمره نهایی -->
+                <div class="inline-block bg-gradient-to-l from-sky-600 via-teal-600 to-emerald-600 text-white px-7 sm:px-10 py-4 rounded-2xl shadow-lg shadow-teal-600/25 mb-3">
+                    <div id="final-score-banner" class="text-2xl sm:text-4xl font-black tracking-tight">
+                        نمره نهایی: ۱۰ از ۱۰
+                    </div>
+                </div>
+
+                <!-- جمله شفاف تعداد پاسخ‌های درست -->
+                <p id="final-score-subtitle" class="text-base sm:text-xl font-extrabold text-slate-800 mb-2">
+                    شما به ۱۰ سوال از ۱۰ سوال پاسخ درست دادید!
+                </p>
+                <p id="result-message" class="text-sm sm:text-base font-bold text-teal-800 mb-6"></p>
+
+                <!-- باکس ارزیابی توصیفی ابتدایی -->
+                <div class="max-w-md mx-auto bg-white/90 rounded-2xl p-4 border border-white shadow-sm mb-5">
+                    <div class="text-xs sm:text-sm text-slate-500 font-bold mb-1">ارزیابی توصیفی ابتدایی</div>
+                    <div id="score-grade" class="text-xl sm:text-2xl font-black text-amber-600">خیلی خوب 🌟</div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-600 font-medium mb-5">
+                    وضعیت پاسخ‌های شما روی کارت سوالات با رنگ <span class="text-emerald-700 font-extrabold">سبز (درست)</span> یا <span class="text-rose-700 font-extrabold">قرمز (غلط)</span> مشخص شده است.
+                </p>
+
+                <!-- دکمه شروع مجدد آزمون -->
+                <button type="button" onclick="restartQuiz()" class="py-3.5 px-7 bg-sky-600 hover:bg-sky-700 text-white font-bold text-base rounded-2xl shadow-md transition inline-flex items-center gap-2 cursor-pointer">
+                    <span>🔄 شروع مجدد آزمون</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- بخش سوالات آزمون (بلافاصله هنگام باز شدن صفحه نمایش داده می‌شود) -->
+        <section id="quiz-section" class="space-y-5">
+            <!-- محل قرارگیری ۱۰ کارت سوال -->
+            <div id="questions-container" class="space-y-5"></div>
+
+            <!-- دکمه بزرگ پایان امتحان در پایین سوالات -->
+            <div id="finish-box" class="glass-panel rounded-3xl p-6 text-center mt-8">
+                <p class="text-slate-700 text-sm mb-4 font-medium">
+                    پس از انتخاب گزینه‌ها، دکمه زیر را لمس کنید تا نمره نهایی نمایش داده شود:
+                </p>
+                <button type="button" id="finish-btn" onclick="handleFinishClick()" class="w-full sm:w-auto min-w-[260px] py-4 px-8 bg-gradient-to-l from-amber-500 via-orange-500 to-rose-600 hover:from-amber-600 hover:to-rose-700 text-white font-extrabold text-lg rounded-2xl shadow-lg shadow-orange-500/30 transform hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer flex items-center justify-center gap-2 mx-auto">
+                    <span>🏁 پایان امتحان</span>
+                </button>
+            </div>
+
+            <!-- دکمه شروع مجدد در پایین سوالات (پس از پایان امتحان ظاهر می‌شود) -->
+            <div id="bottom-restart-box" class="hidden glass-panel rounded-3xl p-6 text-center mt-8">
+                <button type="button" onclick="restartQuiz()" class="w-full sm:w-auto min-w-[260px] py-4 px-8 bg-gradient-to-l from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-extrabold text-lg rounded-2xl shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 mx-auto">
+                    <span>🔄 شروع مجدد آزمون</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- فوتر -->
+    <footer class="text-center text-white/90 text-xs sm:text-sm py-6 px-4 drop-shadow">
+        آزمونک تعاملی فارسی پنجم ابتدایی • درس هشتم: دفاع از میهن
+    </footer>
+
+    <script>
+        /**
+         * بانک دقیق ۱۰ سوال مترادف از درس هشتم فارسی پنجم: دفاع از میهن
+         */
+        const quizData = [
+            {
+                id: 1,
+                questionText: "مترادف کلمه «مباد» چیست؟",
+                correct: "نباشد",
+                options: ["نباشد", "باشد", "هرگز", "همیشه"]
+            },
+            {
+                id: 2,
+                questionText: "مترادف «بوم و بر» چیست؟",
+                correct: "سرزمین",
+                options: ["آسمان", "سرزمین", "لشکر", "پادشاهی"]
+            },
+            {
+                id: 3,
+                questionText: "مترادف کلمه «جلال» چیست؟",
+                correct: "عظمت",
+                options: ["چالاکی", "مقاومت", "عظمت", "جنگ"]
+            },
+            {
+                id: 4,
+                questionText: "مترادف کلمه «چابک» چیست؟",
+                correct: "چالاک",
+                options: ["بزرگ", "کوچک", "چالاک", "بازدارنده"]
+            },
+            {
+                id: 5,
+                questionText: "مترادف کلمه «یال» چیست؟",
+                correct: "موی گردن شیر و اسب",
+                options: ["موی گردن شیر و اسب", "خانه و کاشانه", "برتری و تسلط", "حمله و هجوم"]
+            },
+            {
+                id: 6,
+                questionText: "مترادف کلمه «گویی» چیست؟",
+                correct: "انگار",
+                options: ["بسیار", "انگار", "جالب", "ناپسند"]
+            },
+            {
+                id: 7,
+                questionText: "مترادف کلمه «ناگوار» چیست؟",
+                correct: "ناپسند",
+                options: ["بسیار غمگین", "دلسرد", "ناپسند", "کوچک"]
+            },
+            {
+                id: 8,
+                questionText: "مترادف کلمه «چیرگی» چیست؟",
+                correct: "برتری و تسلط",
+                options: ["برتری و تسلط", "حمله و هجوم", "خانه و کاشانه", "شرایط و وضعیت"]
+            },
+            {
+                id: 9,
+                questionText: "مترادف کلمه «خانمان» چیست؟",
+                correct: "خانه و کاشانه",
+                options: ["سرزمین", "لشکر بزرگ", "خانه و کاشانه", "پادشاهی"]
+            },
+            {
+                id: 10,
+                questionText: "مترادف کلمه «پیکار» چیست؟",
+                correct: "جنگ",
+                options: ["جنگ", "مقاومت", "حمله", "عظمت"]
+            }
+        ];
+
+        // حروف گزینه‌ها
+        const optionLetters = ["الف", "ب", "ج", "د"];
+
+        // ذخیره پاسخ‌های انتخاب‌شده دانش‌آموز
+        let userAnswers = {};
+        // وضعیت قفل بودن سوالات پس از زدن دکمه پایان امتحان
+        let isQuizSubmitted = false;
+
+        /**
+         * تبدیل اعداد انگلیسی به فارسی
+         */
+        function toPersianDigits(num) {
+            const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            return num.toString().replace(/\d/g, d => persianDigits[d]);
+        }
+
+        /**
+         * نمایش کادر هشدار دوستانه هنگام ناقص بودن پاسخ‌ها
+         */
+        function showUnansweredWarning(remainingCount) {
+            const alertBox = document.getElementById('custom-alert');
+            const alertText = document.getElementById('custom-alert-text');
+            alertText.textContent = `هنوز به ${toPersianDigits(remainingCount)} سوال پاسخ نداده‌ای! می‌توانی برگردی و همه را جواب دهی یا با همین پاسخ‌ها امتحان را ثبت کنی.`;
+            alertBox.classList.remove('hidden');
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function closeAlert() {
+            document.getElementById('custom-alert').classList.add('hidden');
+        }
+
+        /**
+         * ساخت و نمایش فوری تمام ۱۰ سوال در صفحه
+         */
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            quizData.forEach((q, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'glass-question-card rounded-3xl p-5 sm:p-6 animate-fade-in';
+                questionCard.style.animationDelay = `${index * 0.04}s`;
+                questionCard.id = `question-card-${q.id}`;
+
+                // ساخت دکمه‌های چهارگزینه‌ای با استفاده از data-option برای جلوگیری از هرگونه خطای کاراکتر
+                const optionsHTML = q.options.map((opt, optIdx) => {
+                    const isSelected = userAnswers[q.id] === opt;
+                    return `
+                        <button 
+                            type="button"
+                            data-qid="${q.id}"
+                            data-option="${opt}"
+                            onclick="selectOption(this)"
+                            class="option-btn ${isSelected ? 'selected' : ''} w-full text-right p-3.5 sm:p-4 rounded-2xl flex items-center gap-3 font-bold text-sm sm:text-base cursor-pointer"
+                        >
+                            <span class="option-badge w-8 h-8 rounded-xl bg-sky-100 text-sky-900 border border-sky-300 flex items-center justify-center text-sm font-extrabold shrink-0">
+                                ${optionLetters[optIdx]}
+                            </span>
+                            <span class="option-text leading-snug">${opt}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                // برجسته کردن واژه داخل گیومه در متن سوال
+                const formattedQuestion = q.questionText.replace(
+                    /«([^»]+)»/,
+                    '<span class="text-rose-700 bg-rose-100/90 px-2.5 py-0.5 rounded-xl border border-rose-200 mx-1">«$1»</span>'
+                );
+
+                questionCard.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white font-black flex items-center justify-center shadow-sm text-base shrink-0">
+                                ${toPersianDigits(index + 1)}
+                            </span>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-800 leading-relaxed">
+                                ${formattedQuestion}
+                            </h2>
+                        </div>
+                        <span id="status-badge-${q.id}" class="text-xs font-bold text-slate-500 shrink-0">
+                            سوال ${toPersianDigits(index + 1)} از ۱۰
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${optionsHTML}
+                    </div>
+                `;
+
+                container.appendChild(questionCard);
+            });
+
+            updateProgress();
+        }
+
+        /**
+         * انتخاب یا تغییر گزینه در طول آزمون (فقط رنگ آبی/فیروزه‌ای خنثی)
+         */
+        function selectOption(buttonElement) {
+            if (isQuizSubmitted) return;
+
+            const questionId = Number(buttonElement.getAttribute('data-qid'));
+            const selectedValue = buttonElement.getAttribute('data-option');
+
+            userAnswers[questionId] = selectedValue;
+            closeAlert();
+
+            const card = document.getElementById(`question-card-${questionId}`);
+            const allButtons = card.querySelectorAll('.option-btn');
+            allButtons.forEach(btn => {
+                if (btn.getAttribute('data-option') === selectedValue) {
+                    btn.classList.add('selected');
+                } else {
+                    btn.classList.remove('selected');
+                }
+            });
+
+            updateProgress();
+        }
+
+        /**
+         * به‌روزرسانی نوار پیشرفت
+         */
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const total = quizData.length;
+            const percentage = (answeredCount / total) * 100;
+
+            const progressText = document.getElementById('progress-text');
+            const progressBar = document.getElementById('progress-bar');
+
+            if (progressText) {
+                progressText.textContent = `پاسخ داده شده: ${toPersianDigits(answeredCount)} از ${toPersianDigits(total)} سوال`;
+            }
+            if (progressBar) {
+                progressBar.style.width = `${percentage}%`;
+            }
+        }
+
+        /**
+         * بررسی اولیه هنگام کلیک روی دکمه پایان امتحان
+         */
+        function handleFinishClick() {
+            if (isQuizSubmitted) return;
+
+            const answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount < quizData.length) {
+                const remaining = quizData.length - answeredCount;
+                showUnansweredWarning(remaining);
+                return;
+            }
+
+            submitQuizResults();
+        }
+
+        /**
+         * ثبت نهایی آزمون، قفل کردن سوالات، رنگ‌آمیزی فقط گزینه انتخابی دانش‌آموز و نمایش کارنامه
+         */
+        function submitQuizResults() {
+            if (isQuizSubmitted) return;
+            isQuizSubmitted = true;
+            closeAlert();
+
+            let correctCount = 0;
+
+            quizData.forEach(q => {
+                const userAns = userAnswers[q.id];
+                const isCorrect = userAns !== undefined && userAns === q.correct;
+                if (isCorrect) {
+                    correctCount++;
+                }
+
+                const card = document.getElementById(`question-card-${q.id}`);
+                const statusBadge = document.getElementById(`status-badge-${q.id}`);
+                const buttons = card.querySelectorAll('.option-btn');
+
+                // به‌روزرسانی برچسب وضعیت روی کارت سوال (بدون لو دادن جواب درست)
+                if (statusBadge) {
+                    if (userAns === undefined) {
+                        statusBadge.className = 'text-xs sm:text-sm font-extrabold text-slate-600 bg-slate-200 border border-slate-300 px-3 py-1 rounded-full shrink-0';
+                        statusBadge.textContent = '⚪ بی‌پاسخ';
+                    } else if (isCorrect) {
+                        statusBadge.className = 'text-xs sm:text-sm font-extrabold text-emerald-700 bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-full shrink-0';
+                        statusBadge.textContent = '✅ درست';
+                    } else {
+                        statusBadge.className = 'text-xs sm:text-sm font-extrabold text-rose-700 bg-rose-100 border border-rose-300 px-3 py-1 rounded-full shrink-0';
+                        statusBadge.textContent = '❌ غلط';
+                    }
+                }
+
+                // قفل کردن تمام گزینه‌ها و سبز یا قرمز کردن فقط گزینه انتخابی دانش‌آموز
+                buttons.forEach(btn => {
+                    btn.disabled = true;
+                    const optVal = btn.getAttribute('data-option');
+                    if (userAns !== undefined && optVal === userAns) {
+                        btn.classList.remove('selected');
+                        btn.classList.add(isCorrect ? 'result-correct' : 'result-wrong');
+                    }
+                });
+            });
+
+            // تعیین ارزیابی توصیفی ابتدایی
+            let emoji = "🌟";
+            let grade = "";
+            let message = "";
+
+            if (correctCount >= 8) {
+                emoji = correctCount === 10 ? "🏆" : "🌟";
+                grade = "خیلی خوب 🌟";
+                message = correctCount === 10
+                    ? "آفرین قهرمان! به تمام ۱۰ سوال درس دفاع از میهن پاسخ درست دادی."
+                    : "عالی بود! تسلط بسیار خوبی روی واژگان مترادف درس داری.";
+            } else if (correctCount >= 6) {
+                emoji = "👍";
+                grade = "خوب 👍";
+                message = "خوب بود! با کمی دقت بیشتر روی گزینه‌های قرمز، نمره کامل می‌گیری.";
+            } else if (correctCount >= 4) {
+                emoji = "👌";
+                grade = "قابل قبول 👌";
+                message = "قابل قبول بود! یک بار دیگر واژه‌های جدید درس هشتم را مرور کن.";
+            } else {
+                emoji = "💪";
+                grade = "نیاز به تلاش بیشتر 💪";
+                message = "تلاش خوبی بود! واژه‌های درس دفاع از میهن را دوباره بخوان و آزمون بده.";
+            }
+
+            // نمایش مقادیر در کادر کارنامه شیشه‌ای
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('final-score-banner').textContent = `نمره نهایی: ${toPersianDigits(correctCount)} از ۱۰`;
+            document.getElementById('final-score-subtitle').textContent = `شما به ${toPersianDigits(correctCount)} سوال از ۱۰ سوال پاسخ درست دادید!`;
+            document.getElementById('score-grade').textContent = grade;
+            document.getElementById('result-message').textContent = message;
+
+            // نمایش کارنامه و جابه‌جایی دکمه پایین صفحه
+            document.getElementById('finish-box').classList.add('hidden');
+            document.getElementById('bottom-restart-box').classList.remove('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+
+            // اسکرول نرم به بالای صفحه برای مشاهده کارنامه
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * شروع مجدد آزمون و پاک کردن پاسخ‌ها
+         */
+        function restartQuiz() {
+            userAnswers = {};
+            isQuizSubmitted = false;
+            closeAlert();
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('bottom-restart-box').classList.add('hidden');
+            document.getElementById('finish-box').classList.remove('hidden');
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * تغییر حالت پس‌زمینه بین غروب پارس و شب ستاره‌باران
+         */
+        function toggleBackgroundTheme() {
+            const isNight = document.body.classList.toggle('theme-night');
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+
+            if (isNight) {
+                icon.textContent = '🌅';
+                label.textContent = 'حالت غروب پارس';
+            } else {
+                icon.textContent = '🌙';
+                label.textContent = 'حالت شب ستاره‌باران';
+            }
+        }
+
+        /**
+         * تولید ذرات طلایی شناور در پس‌زمینه
+         */
+        function createFloatingEmbers() {
+            const container = document.getElementById('embers-container');
+            if (!container) return;
+
+            for (let i = 0; i < 16; i++) {
+                const ember = document.createElement('div');
+                ember.className = 'ember-particle';
+                const size = Math.random() * 4 + 3;
+                ember.style.width = `${size}px`;
+                ember.style.height = `${size}px`;
+                ember.style.left = `${Math.random() * 100}%`;
+                ember.style.bottom = `${Math.random() * 45}%`;
+                ember.style.animationDuration = `${Math.random() * 6 + 6}s`;
+                ember.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(ember);
+            }
+        }
+
+        // اجرای فوری رندر سوالات به محض آماده شدن صفحه
+        createFloatingEmbers();
+        renderQuestions();
+    </script>
+</body>
+</html>
